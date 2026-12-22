@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Mental Health Prediction System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <a class="brand" href="#home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      MindMetrics
+    </a>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#how">How it works</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#results" id="nav-results" hidden>Results</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ LANDING / HERO ============ -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>Student Mental Health Prediction System</h1>
+        <p>Answer a few questions about your studies, social media habits and daily routine. A trained machine learning model returns an estimated mental health score.</p>
+        <a href="#assessment" class="btn primary" id="start-btn">Start Assessment</a>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="mini-row"><span>Sleep</span><i style="--w:70%"></i></div>
+        <div class="mini-row"><span>Study</span><i style="--w:45%"></i></div>
+        <div class="mini-row"><span>Activity</span><i style="--w:30%"></i></div>
+        <div class="mini-row"><span>Screen time</span><i style="--w:60%"></i></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="section">
+      <h2>How the prediction works</h2>
+      <div class="steps">
+        <div class="card"><h3>1. You enter 12 details</h3><p>Personal, Academic, Social media and lifestyle information.</p></div>
+        <div class="card"><h3>2. The model analyses them</h3><p>Your answers are sent to a supervised ML model running on a FastAPI server.</p></div>
+        <div class="card"><h3>3. You get a score</h3><p>The model returns a predicted score, shown on a gauge with your daily hours.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ ASSESSMENT FORM ============ -->
+    <section id="assessment" class="section">
+      <h2>Student Assessment</h2>
+      <form id="form" novalidate>
+
+        <fieldset class="card">
+          <legend>Personal information</legend>
+          <div class="grid">
+            <label>Age
+              <input type="number" name="Age" min="10" max="100" step="1" placeholder="e.g. 20" required />
+              <small class="err"></small>
+            </label>
+            <label>Gender
+              <select name="Gender" required>
+                <option value="">Select gender</option>
+                <option>Male</option><option>Female</option>
+              </select>
+              <small class="err"></small>
+            </label>
+            <label>Country
+              <input type="text" name="Country" list="countries" placeholder="e.g. India, USA, UK" required />
+              <datalist id="countries">
+                <option value="India"><option value="USA"><option value="UK"><option value="Canada">
+                <option value="Australia"><option value="Germany"><option value="Mexico">
+                <option value="Turkey"><option value="France"><option value="Other">
+              </datalist>
+              <small class="err"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Academic information</legend>
+          <div class="grid">
+            <label>Academic level
+              <select name="Academic_Level" required>
+                <option value="">Select level</option>
+                <option>High School</option><option>Undergraduate</option><option>Graduate</option>
+              </select>
+              <small class="err"></small>
+            </label>
+            <label>Study hours per day
+              <input type="number" name="Study_Hours" min="0" max="24" step="0.5" placeholder="e.g. 4" required />
+              <small class="err"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Social media usage</legend>
+          <div class="grid">
+            <label>Most used platform
+              <select name="Most_Used_Platform" required>
+                <option value="">Select platform</option>
+                <option>Facebook</option><option>LinkedIn</option><option>Instagram</option>
+                <option>Snapchat</option><option>Twitter</option><option>YouTube</option>
+                <option>TikTok</option><option>LINE</option><option>KakaoTalk</option>
+                <option>VKontakte</option><option>WhatsApp</option><option>WeChat</option>
+              </select>
+              <small class="err"></small>
+            </label>
+            <label>Main purpose of use
+              <select name="Purpose_Of_Use" required>
+                <option value="">Select purpose</option>
+                <option>Networking</option><option>Education</option>
+                <option>Entertainment</option><option>News</option>
+              </select>
+              <small class="err"></small>
+            </label>
+            <label>Average daily usage (hours)
+              <input type="number" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.5" placeholder="e.g. 5" required />
+              <small class="err"></small>
+            </label>
+            <label>Phone unlocks per day
+              <input type="number" name="Daily_Unlocks" min="0" step="1" placeholder="e.g. 80" required />
+              <small class="err"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Lifestyle and well-being</legend>
+          <div class="grid">
+            <label>Sleep per night: <b class="val" data-for="Sleep_Hours_Per_Night">7</b> h
+              <input type="range" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.5" value="7" />
+            </label>
+            <label>Physical activity per day: <b class="val" data-for="Physical_Activity_Hours">1</b> h
+              <input type="range" name="Physical_Activity_Hours" min="0" max="24" step="0.5" value="1" />
+            </label>
+            <label>Stress level
+              <select name="Stress_Level" required>
+                <option value="">Select stress level</option>
+                <option>Low</option><option>Medium</option><option>High</option><option>Very High</option>
+              </select>
+              <small class="err"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="form-error" class="banner" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submit-btn">Get prediction</button>
+          <button type="button" class="btn ghost" id="reset-btn">Reset form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ LOADING ============ -->
+    <div id="loading" class="loading" hidden>
+      <div class="spinner"></div>
+      <p>Analysing your answers…</p>
+    </div>
+
+    <!-- ============ RESULTS DASHBOARD ============ -->
+    <section id="results" class="section" hidden>
+      <h2>Your results</h2>
+      <div class="result-grid">
+        <div class="card score-card">
+          <svg viewBox="0 0 200 120" class="gauge" role="img" aria-label="Score gauge">
+            <path d="M 20 100 A 80 80 0 0 1 180 100" class="g-track" pathLength="100" />
+            <path d="M 20 100 A 80 80 0 0 1 180 100" class="g-fill" id="g-fill" pathLength="100" />
+          </svg>
+          <div class="score" id="score">–</div>
+          <p class="muted" id="scale-note"></p>
+        </div>
+        <div class="card">
+          <h3>Your daily hours</h3>
+          <div id="hours-chart"></div>
+        </div>
+      </div>
+      <p class="disclaimer">This score is an estimate produced by a machine learning model. It is not a clinical diagnosis. If you are worried about your mental health, please talk to a qualified professional.</p>
+    </section>
+  </main>
+
+  <footer>Student Mental Health Prediction System · ML estimate, not medical advice</footer>
+  <script src="script.js"></script>
+</body>
+</html>
