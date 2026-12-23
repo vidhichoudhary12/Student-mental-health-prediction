@@ -3,7 +3,7 @@
 // =====================================================
 
 // Your FastAPI prediction endpoint
-const API_URL = "http://127.0.0.1:5678/predict";
+const API_URL = "https://student-mental-health-prediction-1-o7xs.onrender.com";
 
 // The gauge needs to know your model's score range to draw the arc.
 // I don't know your model's target scale, so CHANGE THESE to match it.
